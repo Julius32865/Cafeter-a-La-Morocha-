@@ -1,0 +1,76 @@
+Cafetería La Morocha — Sistema de Gestión de Pedidos
+
+Aplicación web para la gestión de pedidos de una cafetería, desarrollada como Trabajo Final de Práctica Profesionalizante III en el Instituto Barranqueras.
+
+
+🧱 Tecnologías utilizadas
+
+CapaTecnologíaPuertoFrontendAngular 19 + TypeScript4200BackendFastAPI + Python8000Base de datosSQLite—
+
+
+📁 Estructura del proyecto
+
+Cafetería La Morocha/
+ ├── pedidos-app/     → Frontend Angular
+ └── pedidos-api/     → Backend FastAPI
+
+
+⚙️ Cómo ejecutar el proyecto
+
+Requisitos previos
+
+
+Node.js instalado
+Angular CLI instalado (npm install -g @angular/cli)
+Python 3.10 o superior instalado
+
+
+
+1. Iniciar el Backend (FastAPI)
+
+bashcd pedidos-api
+pip install fastapi uvicorn
+python -m uvicorn main:app --reload
+
+La API estará disponible en: http://localhost:8000
+
+Documentación automática: http://localhost:8000/docs
+
+
+2. Iniciar el Frontend (Angular)
+
+bashcd pedidos-app
+npm install
+ng serve
+
+La aplicación estará disponible en: http://localhost:4200
+
+
+🔌 Endpoints de la API
+
+MétodoRutaDescripciónGET/pedidosObtener todos los pedidosPOST/pedidosAgregar un pedido nuevoPUT/pedidos/{id}Cambiar el estado de un pedidoDELETE/pedidos/{id}Eliminar un pedido
+
+
+✅ Funcionalidades
+
+
+Alta — Registrar nuevos pedidos con nombre y precio
+Baja — Eliminar pedidos de la lista
+Modificación — Cambiar el estado de un pedido (Solicitado → Cocinando → Retirado)
+Filtros — Ver pedidos por estado
+Estadísticas — Total de pedidos, cantidad por estado, recaudación y porcentaje completado en tiempo real
+Persistencia — Los datos se guardan en una base de datos SQLite y sobreviven reinicios del servidor
+
+
+
+🎯 Contexto del proyecto
+
+Este sistema fue desarrollado para la cafetería familiar "La Morocha" ubicada en Formosa, Argentina. El objetivo es reemplazar el registro manual de pedidos en papel por un sistema digital accesible desde cualquier navegador.
+
+
+👤 Autor
+
+Julián Ybarra
+Tecnicatura Superior en Desarrollo de Software
+Instituto Barranqueras — U.E.G.P N° 161
+Profesora: Julieta González
