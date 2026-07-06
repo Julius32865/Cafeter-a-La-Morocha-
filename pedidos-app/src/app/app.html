@@ -1,0 +1,93 @@
+<!-- Este es el código para abrir la conexión local " cd pedidos-app "  // y luego  //  " ng serve "  -->
+
+<!-- Modelo de Dashboard utilizado-->
+<!--  https://dribbble.com/shots/26985959-Health-Monitoring-Dashboard-UI-Design  -->
+
+<!-- Título Principal -->
+<div class="layout">
+
+  <!-- Sidebar lateral oscuro, como el de Nixtio -->
+  <aside class="sidebar">
+    <div class="logo">☕ Cafetería</div>
+ <nav>
+  <button (click)="filtroActivo = 'Todos'" [class.activo]="filtroActivo === 'Todos'">
+    📋 Todos
+  </button>
+  <button (click)="filtroActivo = 'Solicitado'" [class.activo]="filtroActivo === 'Solicitado'">
+    🕐 Solicitados
+  </button>
+  <button (click)="filtroActivo = 'Cocinando'" [class.activo]="filtroActivo === 'Cocinando'">
+    🔥 En Cocina
+  </button>
+  <button (click)="filtroActivo = 'Retirado'" [class.activo]="filtroActivo === 'Retirado'">
+    ✅ Retirados
+  </button>
+</nav>
+<!-- Tarjeta resumen al fondo del sidebar -->
+    <div class="sidebar-resumen">
+      <p>Recaudado hoy</p>
+      <strong>${{ totalRecaudado }}</strong>
+      <span>{{ porcentajeCompletado }}% completado</span>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="contenido">
+
+    <header class="encabezado">
+      <h1>Pedidos de la cafetería</h1>
+      <p>Gestión de pedidos en tiempo real</p>
+    </header>
+
+    <!-- Tarjetas de estadísticas, estilo Nixtio -->
+    <section class="estadisticas">
+      <div class="tarjeta-stat">
+      <div class="stat-header">
+    <span class="stat-numero">{{ totalPedidos }}</span>
+    <span class="badge-porcentaje">+{{ porcentajeCompletado }}%</span>
+       </div>
+        <span class="stat-label">Total pedidos</span>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="stat-numero">{{ totalSolicitados }}</span>
+        <span class="stat-label">Solicitados</span>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="stat-numero">{{ totalCocinando }}</span>
+        <span class="stat-label">En cocina</span>
+      </div>
+      <div class="tarjeta-stat">
+        <span class="stat-numero">{{ totalRetirados }}</span>
+        <span class="stat-label">Retirados</span>
+      </div>
+    </section>
+
+    <!-- Formulario de alta, dentro de una tarjeta -->
+    <section class="tarjeta formulario">
+      <h2>Nuevo pedido</h2>
+      <input type="text" [(ngModel)]="nuevoNombre" placeholder="Nombre del pedido" />
+      <input type="number" [(ngModel)]="nuevoPrecio" placeholder="Precio" />
+      <button class="btn-principal" (click)="agregarPedido(nuevoNombre, nuevoPrecio)">Agregar</button>
+    </section>
+
+    <!-- Lista de pedidos, dentro de una tarjeta -->
+    <section class="tarjeta">
+      <h2>Pedidos activos</h2>
+
+      @for (pedido of pedidosFiltrados; track pedido.nombre; let i = $index) {
+        <div class="fila-pedido">
+          <div class="info-pedido">
+            <span class="nombre-pedido">{{ pedido.nombre }}</span>
+            <span class="precio-pedido">${{ pedido.precio }}</span>
+          </div>
+          <select #estadoSelect [value]="pedido.estado" (change)="cambiarEstado(i, estadoSelect.value)" [class]="'badge-' + pedido.estado">
+            <option value="Solicitado">Solicitado</option>
+            <option value="Cocinando">Cocinando</option>
+            <option value="Retirado">Retirado</option>
+          </select>
+          <button class="btn-eliminar" (click)="eliminarPedido(i)">✕</button>
+        </div>
+      }
+    </section>
+  </main>
+</div>
